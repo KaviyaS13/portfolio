@@ -55,7 +55,7 @@ footer{border-top:1px solid #dce8e5;padding:28px 0;color:#5b6b7a;text-align:cent
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#how">How I Work</a>
-      <a href="#contact">Contact</a>
+      <a href="#reviews">Reviews</a>      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -142,6 +142,35 @@ footer{border-top:1px solid #dce8e5;padding:28px 0;color:#5b6b7a;text-align:cent
     </div>
   </div>
 </section>
+<section id="reviews">
+  <div class="container">
+    <h2>Client Reviews</h2>
+    <p class="intro">Worked with me on a project? Please share your review. It will help me get more projects.</p>
+    <div class="card">
+      <label style="display:block;margin-bottom:12px;font-weight:bold">Your Name
+        <input id="reviewName" type="text" placeholder="Your name" style="width:100%;margin-top:6px;padding:10px;border:1px solid #c9d8c5;border-radius:8px">
+      </label>
+      <label style="display:block;margin-bottom:12px;font-weight:bold">Project Name
+        <input id="reviewProject" type="text" placeholder="Example: Smart Home Project" style="width:100%;margin-top:6px;padding:10px;border:1px solid #c9d8c5;border-radius:8px">
+      </label>
+      <label style="display:block;margin-bottom:12px;font-weight:bold">Your Review
+        <textarea id="reviewText" placeholder="Write your review about my work" style="width:100%;margin-top:6px;padding:10px;border:1px solid #c9d8c5;border-radius:8px;min-height:90px"></textarea>
+      </label>
+      <button class="btn btn-primary" style="border:0;cursor:pointer" onclick="sendReview()">Give a Review</button>
+    </div>
+  </div>
+</section>
+<script>
+function sendReview() {
+  var name = document.getElementById("reviewName").value;
+  var project = document.getElementById("reviewProject").value;
+  var review = document.getElementById("reviewText").value;
+  var subject = encodeURIComponent("Client Review - " + project);
+  var body = encodeURIComponent("Name: " + name + "\nProject: " + project + "\nReview: " + review);
+  window.location.href = "mailto:kaviyaselvakumar002@gmail.com?subject=" + subject + "&body=" + body;
+}
+</script>
+
 <section id="contact">
   <div class="container">
     <div class="contact-box">
